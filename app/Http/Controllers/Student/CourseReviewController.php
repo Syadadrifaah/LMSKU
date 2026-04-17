@@ -99,6 +99,8 @@ class CourseReviewController extends Controller
         }
 
         // Jika berhasil, kembalikan respons sukses
-        return response()->json(['success' => true, 'message' => 'Terima kasih atas ulasan Anda!']);
+        // return response()->json(['success' => true, 'message' => 'Terima kasih atas ulasan Anda!']);
+        // Hapus response()->json()
+        return redirect()->back()->with('success', 'Terima kasih atas ulasan Anda!');
     }
 }

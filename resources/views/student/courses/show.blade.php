@@ -337,6 +337,309 @@
     @endif
 @endsection
 
+
+{{-- script baru kombinasi tombol --}}
+@push('scripts')
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const accordion = document.getElementById('custom-accordion');
+            const lessonLinks = document.querySelectorAll('.load-lesson');
+            const lessonTitleEl = document.getElementById('lesson-title');
+            const lessonContentEl = document.getElementById('lesson-content');
+            const reviewButton = document.getElementById('load-review-form');
+
+            const timerBox = document.getElementById('lesson-timer');
+            const timerText = document.getElementById('timer-text');
+
+            const isPreview = @json($is_preview);
+            let completedLessons = @json($completedLessonIds);
+            const totalLessons = {{ $course->lessons->count() }};
+
+            let timer = null;
+
+            // =========================
+            // TIMER FIX 5 MENIT
+            // =========================
+            function resetTimer() {
+                clearInterval(timer);
+                timer = null;
+
+                if (timerBox) timerBox.style.display = 'none';
+                if (timerText) timerText.innerText = '00:00';
+            }
+
+            function startTimer(duration = 300, onFinish = null) {
+
+                resetTimer();
+
+                if (!timerBox || !timerText) return;
+
+                timerBox.style.display = 'inline-block';
+
+                let remaining = duration;
+
+                timerText.innerText = '05:00';
+
+                timer = setInterval(() => {
+
+                    remaining--;
+
+                    let min = Math.floor(remaining / 60);
+                    let sec = remaining % 60;
+
+                    timerText.innerText =
+                        String(min).padStart(2, '0') + ':' +
+                        String(sec).padStart(2, '0');
+
+                    if (remaining <= 0) {
+                        clearInterval(timer);
+                        timer = null;
+
+                        if (onFinish) onFinish();
+                    }
+
+                }, 1000);
+            }
+
+            // =========================
+            // ACCORDION
+            // =========================
+            if (accordion) {
+                accordion.addEventListener('click', function (e) {
+                    const title = e.target.closest('.module-title');
+                    if (!title) return;
+
+                    const content = title.nextElementSibling;
+                    const isActive = title.classList.contains('active');
+
+                    document.querySelectorAll('.module-title').forEach(t => {
+                        t.classList.remove('active');
+                        const c = t.nextElementSibling;
+                        if (c) c.style.maxHeight = null;
+                    });
+
+                    if (!isActive) {
+                        title.classList.add('active');
+                        content.style.maxHeight = content.scrollHeight + "px";
+                    }
+                });
+            }
+
+            // =========================
+            // LOAD LESSON
+            // =========================
+            function loadLessonContent(lessonId) {
+
+                lessonTitleEl.innerText = 'Memuat...';
+
+                lessonContentEl.innerHTML = `
+                    <div class="text-center p-5">
+                        <i class="fa fa-spinner fa-spin fa-3x"></i>
+                    </div>
+                `;
+
+                resetTimer();
+
+                let url = `/student/lessons/${lessonId}/content`;
+                if (isPreview) url += '?preview=true';
+
+                fetch(url)
+                    .then(res => res.json())
+                    .then(data => {
+
+                        if (!data.success) {
+                            lessonContentEl.innerHTML = `<p class="text-danger">${data.message}</p>`;
+                            return;
+                        }
+
+                        lessonTitleEl.innerText = data.title;
+
+                        const wrapper = document.createElement('div');
+                        wrapper.innerHTML = data.html;
+
+                        const completeBtn = document.createElement('div');
+                        completeBtn.className = "text-center mt-4 complete-wrapper";
+                        completeBtn.style.display = "none";
+                        completeBtn.innerHTML = `
+                            <button class="btn btn-primary mark-as-complete-btn" data-lesson-id="${lessonId}">
+                                <i class="fa fa-check"></i> Tandai Selesai
+                            </button>
+                        `;
+
+                        lessonContentEl.innerHTML = '';
+                        lessonContentEl.appendChild(wrapper);
+                        lessonContentEl.appendChild(completeBtn);
+
+                        // TIMER 5 MENIT
+                        startTimer(5, () => {
+                            completeBtn.style.display = 'block';
+                        });
+
+                    });
+            }
+
+            // =========================
+            // CLICK LESSON
+            // =========================
+            // lessonLinks.forEach(link => {
+            //     link.addEventListener('click', function (e) {
+            //         e.preventDefault();
+
+            //         if (this.classList.contains('disabled-lesson')) return;
+
+            //         loadLessonContent(this.dataset.lessonId);
+            //     });
+            // });
+
+            // Ganti bagian lessonLinks.forEach dengan ini:
+            document.getElementById('custom-accordion').addEventListener('click', function(e) {
+                const link = e.target.closest('.load-lesson');
+                if (!link) return;
+
+                e.preventDefault();
+
+                // Cek apakah baru saja dibuka (class disabled-lesson sudah hilang atau belum)
+                if (link.classList.contains('disabled-lesson')) {
+                    alert("Selesaikan pelajaran sebelumnya dan tunggu timer selesai!");
+                    return;
+                }
+
+                loadLessonContent(link.dataset.lessonId);
+            });
+
+            // tombol feedback
+            if (reviewButton) {
+                reviewButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    lessonTitleEl.innerText = 'Ulasan & Rating Kursus';
+                    lessonContentEl.innerHTML = '<div class="text-center p-5"><i class="fa fa-spinner fa-spin fa-3x"></i></div>';
+                    const url = "{{ route('student.course.review.create', $course->id) }}";
+                    fetch(url)
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                lessonContentEl.innerHTML = data.html;
+                            } else {
+                                lessonContentEl.innerHTML = `<p class="text-danger">${data.message || 'Gagal memuat form ulasan.'}</p>`;
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error fetching review form:', error);
+                            lessonContentEl.innerHTML = '<p class="text-danger">Terjadi kesalahan jaringan.</p>';
+                        });
+                });
+            }
+
+             // --- LOGIKA UNTUK TOMBOL SERTIFIKAT ---
+            const certificateButton = document.getElementById('load-certificate-preview');
+            if (certificateButton) {
+                certificateButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    lessonTitleEl.innerText = 'Sertifikat Kelulusan';
+                    lessonContentEl.innerHTML = '<div class="text-center p-5"><i class="fa fa-spinner fa-spin fa-3x"></i></div>';
+                    const url = "{{ route('student.certificate.preview', $course->id) }}";
+                    fetch(url)
+                        .then(response => response.json())
+                        .then(data => {
+                            if (data.success) {
+                                lessonContentEl.innerHTML = data.html;
+                            } else {
+                                lessonContentEl.innerHTML = `<p class="text-danger">${data.message || 'Gagal memuat pratinjau sertifikat.'}</p>`;
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error fetching certificate preview:', error);
+                            lessonContentEl.innerHTML = '<p class="text-danger">Terjadi kesalahan jaringan.</p>';
+                        });
+                });
+            }
+
+            // =========================
+            // 🔥 UNLOCK NEXT LESSON
+            // =========================
+            function unlockNextLesson(currentLessonId) {
+                // 1. Cari elemen sidebar dari pelajaran yang baru saja selesai
+                const currentWrapper = document.getElementById(`sidebar-lesson-${currentLessonId}`);
+                if (!currentWrapper) return;
+
+                // 2. Cari wrapper pelajaran berikutnya di DOM
+                let nextWrapper = currentWrapper.nextElementSibling;
+
+                // Lewati jika elemen berikutnya bukan lesson (misal: separator atau divider)
+                while (nextWrapper && !nextWrapper.querySelector('.load-lesson')) {
+                    nextWrapper = nextWrapper.nextElementSibling;
+                }
+
+                if (nextWrapper) {
+                    const nextLink = nextWrapper.querySelector('.load-lesson');
+
+                    // Buka gembok secara visual
+                    nextLink.classList.remove('disabled-lesson', 'text-muted');
+                    nextLink.classList.add('text-dark');
+                    
+                    // Hilangkan atribut yang menghalangi klik (jika ada)
+                    nextLink.removeAttribute('style'); 
+                    
+                    // 🔥 OTOMATIS LOAD: Langsung muat konten pelajaran berikutnya
+                    const nextId = nextLink.dataset.lessonId;
+                    loadLessonContent(nextId);
+                    
+                    // Scroll ke item aktif di sidebar agar user tidak bingung
+                    nextLink.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                } else {
+                    // Jika tidak ada modul lagi, mungkin sudah selesai semua
+                    console.log("Semua modul dalam grup ini telah selesai.");
+                }
+            }
+
+            // =========================
+            // COMPLETE LESSON
+            // =========================
+            lessonContentEl.addEventListener('click', function (e) {
+
+                const btn = e.target.closest('.mark-as-complete-btn');
+                if (!btn) return;
+
+                const lessonId = btn.dataset.lessonId;
+
+                fetch(`/lessons/${lessonId}/complete`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    }
+                })
+                .then(res => res.json())
+                .then(data => {
+
+                    if (data.success) {
+
+                        btn.style.display = 'none';
+
+                        const sidebar = document.getElementById(`sidebar-lesson-${lessonId}`);
+                        if (sidebar && !sidebar.querySelector('.fa-check-circle')) {
+                            sidebar.insertAdjacentHTML('beforeend',
+                                ' <i class="fa fa-check-circle text-success"></i>');
+                        }
+
+                        completedLessons.push(parseInt(lessonId));
+
+                        // 🔥 INI YANG SEBELUMNYA KAMU GAK ADA
+                        unlockNextLesson(lessonId);
+
+                        if (reviewButton && completedLessons.length >= totalLessons) {
+                            reviewButton.disabled = false;
+                            reviewButton.classList.add('btn-success');
+                        }
+                    }
+                });
+            });
+
+        });
+    </script>
+@endpush
+
 {{-- @push('scripts')
     <script>
         document.addEventListener('DOMContentLoaded', function() {
@@ -628,230 +931,3 @@
         });
     </script>
 @endpush --}}
-
-
-{{-- script baru kombinasi tombol --}}
-@push('scripts')
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-
-    // =========================
-    // ELEMENTS
-    // =========================
-    const accordion = document.getElementById('custom-accordion');
-    const lessonLinks = document.querySelectorAll('.load-lesson');
-    const lessonTitleEl = document.getElementById('lesson-title');
-    const lessonContentEl = document.getElementById('lesson-content');
-    const reviewButton = document.getElementById('load-review-form');
-
-    const timerBox = document.getElementById('lesson-timer');
-    const timerText = document.getElementById('timer-text');
-
-    const isPreview = @json($is_preview);
-    let completedLessons = @json($completedLessonIds);
-    const totalLessons = {{ $course->lessons->count() }};
-
-    // =========================
-    // TIMER GLOBAL FIX (5 MENIT)
-    // =========================
-    let timer = null;
-
-    function resetTimer() {
-        clearInterval(timer);
-        timer = null;
-
-        if (timerBox) timerBox.style.display = 'none';
-        if (timerText) timerText.innerText = '00:00';
-    }
-
-    function startTimer(duration = 300, onFinish = null) {
-
-        resetTimer();
-
-        if (!timerBox || !timerText) return;
-
-        timerBox.style.display = 'inline-block';
-
-        let remaining = duration;
-
-        // set awal UI
-        let minStart = Math.floor(remaining / 60);
-        let secStart = remaining % 60;
-
-        timerText.innerText =
-            String(minStart).padStart(2, '0') + ':' +
-            String(secStart).padStart(2, '0');
-
-        timer = setInterval(() => {
-
-            remaining--;
-
-            let min = Math.floor(remaining / 60);
-            let sec = remaining % 60;
-
-            timerText.innerText =
-                String(min).padStart(2, '0') + ':' +
-                String(sec).padStart(2, '0');
-
-            if (remaining <= 0) {
-                clearInterval(timer);
-                timer = null;
-
-                if (onFinish) onFinish();
-            }
-
-        }, 1000);
-    }
-
-    // =========================
-    // ACCORDION
-    // =========================
-    if (accordion) {
-        accordion.addEventListener('click', function (e) {
-            const title = e.target.closest('.module-title');
-            if (!title) return;
-
-            const content = title.nextElementSibling;
-            const isActive = title.classList.contains('active');
-
-            document.querySelectorAll('.module-title').forEach(t => {
-                t.classList.remove('active');
-                const c = t.nextElementSibling;
-                if (c) c.style.maxHeight = null;
-            });
-
-            if (!isActive) {
-                title.classList.add('active');
-                content.style.maxHeight = content.scrollHeight + "px";
-            }
-        });
-    }
-
-    // =========================
-    // LOAD LESSON (FIXED)
-    // =========================
-    function loadLessonContent(lessonId) {
-
-        lessonTitleEl.innerText = 'Memuat...';
-
-        lessonContentEl.innerHTML = `
-            <div class="text-center p-5">
-                <i class="fa fa-spinner fa-spin fa-3x"></i>
-            </div>
-        `;
-
-        resetTimer();
-
-        let url = `/student/lessons/${lessonId}/content`;
-        if (isPreview) url += '?preview=true';
-
-        fetch(url)
-            .then(res => res.json())
-            .then(data => {
-
-                if (!data.success) {
-                    lessonContentEl.innerHTML = `<p class="text-danger">${data.message}</p>`;
-                    return;
-                }
-
-                lessonTitleEl.innerText = data.title;
-
-                const wrapper = document.createElement('div');
-                wrapper.innerHTML = data.html;
-
-                const completeBtn = document.createElement('div');
-                completeBtn.className = "text-center mt-4 complete-wrapper";
-                completeBtn.style.display = "none";
-                completeBtn.innerHTML = `
-                    <button class="btn btn-primary mark-as-complete-btn" data-lesson-id="${lessonId}">
-                        <i class="fa fa-check"></i> Tandai Selesai
-                    </button>
-                `;
-
-                lessonContentEl.innerHTML = '';
-                lessonContentEl.appendChild(wrapper);
-                lessonContentEl.appendChild(completeBtn);
-
-                let type = data.type || 'text';
-
-                // =========================
-                // TIMER LOGIC (FIXED 5 MENIT)
-                // =========================
-
-                if (type === 'text' || type === 'document') {
-                    startTimer(300, () => {
-                        completeBtn.style.display = 'block';
-                    });
-                }
-
-                if (type === 'video') {
-                    startTimer(300, () => {
-                        completeBtn.style.display = 'block';
-                    });
-                }
-
-                if (type === 'quiz') {
-                    startTimer(300, () => {
-                        completeBtn.style.display = 'block';
-                    });
-                }
-
-            });
-    }
-
-    // =========================
-    // CLICK LESSON
-    // =========================
-    lessonLinks.forEach(link => {
-        link.addEventListener('click', function (e) {
-            e.preventDefault();
-
-            if (this.classList.contains('disabled-lesson')) return;
-
-            loadLessonContent(this.dataset.lessonId);
-        });
-    });
-
-    // =========================
-    // COMPLETE LESSON
-    // =========================
-    lessonContentEl.addEventListener('click', function (e) {
-
-        const btn = e.target.closest('.mark-as-complete-btn');
-        if (!btn) return;
-
-        const lessonId = btn.dataset.lessonId;
-
-        fetch(`/lessons/${lessonId}/complete`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': '{{ csrf_token() }}'
-            }
-        })
-        .then(res => res.json())
-        .then(data => {
-
-            if (data.success) {
-
-                btn.style.display = 'none';
-
-                const sidebar = document.getElementById(`sidebar-lesson-${lessonId}`);
-                if (sidebar && !sidebar.querySelector('.fa-check-circle')) {
-                    sidebar.insertAdjacentHTML('beforeend',
-                        ' <i class="fa fa-check-circle text-success"></i>');
-                }
-
-                completedLessons.push(parseInt(lessonId));
-
-                if (reviewButton && completedLessons.length >= totalLessons) {
-                    reviewButton.disabled = false;
-                    reviewButton.classList.add('btn-success');
-                }
-            }
-        });
-    });
-
-});
-</script>
-@endpush

@@ -158,6 +158,7 @@
         gap:10px;
         text-align:center;
     }
+    
 }
 </style>
 <head>
@@ -250,15 +251,15 @@
             <div class="d-flex align-items-center gap-2 d-none d-xl-flex">
                 @auth
                     @if (session('active_role') == 'student')
-                        <i class="fa fa-diamond text-primary d-block f-40"></i>
+                        {{-- <i class="fa fa-diamond text-primary d-block f-40"></i>
                         <p class="mb-0 align-self-center text-primary">
-                            {{ number_format(Auth::user()->diamond_balance, 0, ',', '.') }}</p>
+                            {{ number_format(Auth::user()->diamond_balance, 0, ',', '.') }}</p> --}}
 
-                        <a href="{{ url('/cart') }}" class="btn-cart"
+                        {{-- <a href="{{ url('/cart') }}" class="btn-cart"
                             onmouseover="this.firstElementChild.style.color='#0d6efd'"
                             onmouseout="this.firstElementChild.style.color='black'">
                             <i class="bi bi-cart" style="font-size: 1.4rem; color: black;"></i>
-                        </a>
+                        </a> --}}
                     @endif
 
                     @if (session('active_role') == 'superadmin')

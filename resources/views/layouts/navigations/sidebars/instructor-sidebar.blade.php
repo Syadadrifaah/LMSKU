@@ -39,45 +39,59 @@
                                     </div>
                                 </div>
 
-                                <div class="pcoded-navigation-label" data-i18n="nav.category.navigation">
-                                    Menu Sidebar
+                                <div class="sidebar-modern">
+
+                                <div class="nav-section-title">
+                                    <span>Menu Sidebar</span>
                                 </div>
-                                <ul class="pcoded-item pcoded-left-item">
-                                    {{-- sidebar dashboard --}}
-                                    <li class="{{ Request::routeIs('instructor.dashboard') ? 'active' : '' }}">
-                                        <a href="{{ route('instructor.dashboard') }}" class="waves-effect waves-dark">
-                                            <span class="pcoded-micon"><i
-                                                    class="fa fa-tachometer-alt"></i><b>D</b></span>
-                                            <span class="pcoded-mtext" data-i18n="nav.dash.main">Dashboard</span>
-                                            <span class="pcoded-mcaret"></span>
+
+                                <ul class="sidebar-menu-modern">
+
+                                    {{-- Dashboard --}}
+                                    <li>
+                                        <a href="{{ route('instructor.dashboard') }}"
+                                        class="nav-item-modern {{ Request::routeIs('instructor.dashboard') ? 'active' : '' }}">
+                                            
+                                            <div class="icon-box">
+                                                <i class="fa fa-tachometer-alt"></i>
+                                            </div>
+
+                                            <span>Dashboard</span>
+                                            <div class="hover-glow"></div>
                                         </a>
                                     </li>
-                                    {{-- end sidebar dashboard --}}
 
-                                    {{-- sidebar manajemen course --}}
-                                    <li class="{{ Request::routeIs('instructor.courses.index') ? 'active' : '' }}">
+                                    {{-- Manajemen Course --}}
+                                    <li>
                                         <a href="{{ route('instructor.courses.index') }}"
-                                            class="waves-effect waves-dark">
-                                            <span class="pcoded-micon"><i class="ti-desktop"></i><b>D</b></span>
-                                            <span class="pcoded-mtext" data-i18n="nav.dash.main">Manajemen Course</span>
-                                            <span class="pcoded-mcaret"></span>
-                                        </a>
-                                    </li>
-                                    {{-- end sidebar manajemen course --}}
+                                        class="nav-item-modern {{ Request::routeIs('instructor.courses.index') ? 'active' : '' }}">
+                                            
+                                            <div class="icon-box">
+                                                <i class="ti-desktop"></i>
+                                            </div>
 
-                                    {{-- sidebar Bank Soal --}}
-                                    <li
-                                        class="{{ Request::routeIs('instructor.question-bank.topics.index') ? 'active' : '' }}">
-                                        <a href="{{ route('instructor.question-bank.topics.index') }}"
-                                            class="waves-effect waves-dark">
-                                            <span class="pcoded-micon"><i class="fa fa-university"></i><b>FC</b></span>
-                                            <span class="pcoded-mtext" data-i18n="nav.form-components.main">Bank
-                                                Soal</span>
-                                            <span class="pcoded-mcaret"></span>
+                                            <span>Manajemen Course</span>
+                                            <div class="hover-glow"></div>
                                         </a>
                                     </li>
-                                    {{-- end sidebar banksoal --}}
+
+                                    {{-- Bank Soal --}}
+                                    <li>
+                                        <a href="{{ route('instructor.question-bank.topics.index') }}"
+                                        class="nav-item-modern {{ Request::routeIs('instructor.question-bank.topics.index') ? 'active' : '' }}">
+                                            
+                                            <div class="icon-box">
+                                                <i class="fa fa-university"></i>
+                                            </div>
+
+                                            <span>Bank Soal</span>
+                                            <div class="hover-glow"></div>
+                                        </a>
+                                    </li>
+
                                 </ul>
+
+                            </div>
 
                                 </ul>
                                 </li>
@@ -86,3 +100,112 @@
 
                             </div>
                         </nav>
+
+<style>
+    /* CONTAINER */
+.sidebar-modern {
+    background: #ffffff;
+    padding: 15px 12px;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+}
+
+/* TITLE */
+.nav-section-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #94a3b8;
+    margin-bottom: 10px;
+    margin-left: 6px;
+    font-weight: 700;
+}
+
+/* RESET */
+.sidebar-menu-modern {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* ITEM */
+.nav-item-modern {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    color: #1e293b;
+    text-decoration: none;
+    background: #f8fafc;
+    transition: all 0.25s ease;
+    font-weight: 600;
+    overflow: hidden;
+}
+
+/* ICON */
+.icon-box {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1a204b, #2d3a8c);
+    color: #fff;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+/* TEXT */
+.nav-item-modern span {
+    font-size: 13.5px;
+}
+
+/* HOVER */
+.nav-item-modern:hover {
+    transform: translateX(5px);
+    background: #eef2ff;
+    color: #1a204b;
+}
+
+/* GLOW */
+.hover-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at left, rgba(59,130,246,0.25), transparent 70%);
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.nav-item-modern:hover .hover-glow {
+    opacity: 1;
+}
+
+/* ACTIVE */
+.nav-item-modern.active {
+    background: linear-gradient(135deg, #1a204b, #2d3a8c);
+    color: #fff;
+    box-shadow: 0 6px 15px rgba(26,32,75,0.3);
+}
+
+/* ACTIVE ICON */
+.nav-item-modern.active .icon-box {
+    background: #ffffff;
+    color: #1a204b;
+}
+
+/* GARIS AKTIF (BIAR MAKIN WOW) */
+.nav-item-modern.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 20%;
+    height: 60%;
+    width: 3px;
+    background: #ffffff;
+    border-radius: 0 5px 5px 0;
+}
+</style>

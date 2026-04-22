@@ -76,9 +76,9 @@
                     </div>
                     
                     <!-- Kolom Points - Order 3 di small device, Order 2 di medium+ -->
-                    <div class="col-md-4 order-3 order-md-2">
+                    {{-- <div class="col-md-4 order-3 order-md-2">
                         <h5 class="md-text-right mt-2 mt-md-0 text-md-right text-left">Pointmu : {{ $currentPointEarned ? $currentPointEarned : 0 }} <span><i class="bi bi-star-fill text-warning"></i></span></h5>
-                    </div>
+                    </div> --}}
                     
                     <!-- Kolom Breadcrumb - Order 2 di small device, Order 3 di medium+ -->
                     <div class="col-md-12 d-flex mt-md-3 mt-sm-1 order-2 order-md-3">
@@ -120,13 +120,13 @@
                                         <div id="lesson-timer"
                                             style="
                                                 font-weight: bold;
-                                                background: #f5f7ff;
+                                                background: #ffffff;
                                                 padding: 5px 12px;
                                                 border-radius: 8px;
-                                                color: #4680ff;
+                                                color: #ffffff;
                                                 display: none;
                                             ">
-                                            ⏱ <span id="timer-text">00:00</span>
+                                            ⏱ <span id="timer-text"></span>
                                         </div>
                                     </div>
                                     <div class="card-block" id="lesson-content" style="min-height:500px; max-height:650px; overflow-y:auto;">
@@ -241,9 +241,9 @@
 
                                         {{-- Buttons below the accordion --}}
                                         <div class="mt-4">
-                                            <button class="btn btn-outline-primary w-100 mb-2" id="load-leaderboard">
+                                            {{-- <button class="btn btn-outline-primary w-100 mb-2" id="load-leaderboard">
                                                 <i class="fa fa-bar-chart mr-2"></i> Leaderboard
-                                            </button>
+                                            </button> --}}
                                             <button class="btn btn-outline-primary w-100 mb-2" id="load-review-form"
                                                 @if(!$allLessonsCompleted && !$is_preview)
                                                     disabled
@@ -255,9 +255,9 @@
                                                 <button class="btn btn-outline-primary w-100 mb-2" id="load-certificate-preview">
                                                     <i class="bi bi-award-fill me-2"></i> Sertifikat
                                                 </button>
-                                                <button class="btn btn-outline-primary w-100 mb-2" id="convert-points-btn" data-toggle="modal" data-target="#conversionModal">
+                                                {{-- <button class="btn btn-outline-primary w-100 mb-2" id="convert-points-btn" data-toggle="modal" data-target="#conversionModal">
                                                     <i class="fa fa-exchange mr-2"></i> Konversi Poin
-                                                </button>
+                                                </button> --}}
                                             @else
                                                 <button class="btn btn-outline-primary w-100 mb-2" disabled>
                                                     <i class="bi bi-award-fill me-2"></i> Sertifikat

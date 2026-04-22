@@ -142,7 +142,7 @@
                         </li>
                         <li class="waves-effect waves-light">
                             <a href="{{ route('student.cart.index') }}">
-                                <i class="ti-shopping-cart"></i> Keranjang
+                                <i class="ti-shopping-cart"></i> Katalog Kursus
                             </a>
                         </li>
                         <li class="waves-effect waves-light">

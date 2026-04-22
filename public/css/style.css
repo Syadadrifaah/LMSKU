@@ -353,10 +353,10 @@ b, strong {
     -webkit-transform: rotate(360deg);
     transform: rotate(360deg); } }
 .page-header {
-  background-image: url("../images/breadcrumb-bg.jpg");
+  
+  background-image: url("../images/gambar.jpg");
   background-size: cover;
   position: relative;
-  border-radius: 0;
   color: #fff; }
   .page-header:before {
     content: "";
@@ -6020,7 +6020,7 @@ table tbody .border-bottom-info td {
       height: 100% !important; } }
   .main-menu .main-menu-header {
     padding: 15px 0;
-    background-image: url("../images/user-bg.jpg");
+    background-image: url("../images/gambar.jpg");
     background-size: cover;
     text-align: center;
     position: relative; }
@@ -8432,7 +8432,7 @@ body[themebg-pattern="theme6"] {
 .pcoded[theme-layout="vertical"][vertical-nav-type="fullpage"] .pcoded-main-container, .pcoded[theme-layout="vertical"][vnavigation-view="view3"] .pcoded-main-container {
   position: static; }
 .pcoded .pcoded-header[header-theme="theme1"] {
-  background: #448aff; }
+  background: #2b3c85; }
   .pcoded .pcoded-header[header-theme="theme1"] .input-group-addon,
   .pcoded .pcoded-header[header-theme="theme1"] a {
     color: #fff; }
@@ -8741,8 +8741,8 @@ body.menu-bottom #collapse-menu {
 
 /**====== Basic-Buttons css Start ======**/
 .btn-primary, .sweet-alert button.confirm, .wizard > .actions a {
-  background-color: #448aff;
-  border-color: #448aff;
+  background-color: #2b3c85;
+  border-color: #2b3c85;
   color: #fff;
   cursor: pointer;
   -webkit-transition: all ease-in 0.3s;

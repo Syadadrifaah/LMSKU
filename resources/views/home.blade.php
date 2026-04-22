@@ -4,120 +4,287 @@
 
 @section('content')
         <!-- Hero Section -->
-    <section id="hero" class="hero section bg-white">
+<!-- Hero Section -->
+<section class="hero-full">
 
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <!-- BACKGROUND SLIDER -->
+    <div class="hero-bg">
+        <img src="{{ asset('assets/images/bc.jpg') }}" class="active">
+        <img src="{{ asset('assets/images/bc1.jpg') }}">
+        <img src="{{ asset('assets/images/bc2.png') }}">
+    </div>
 
-        <div class="row align-items-center">
-          <div class="col-lg-6">
-            <div class="hero-content" data-aos="fade-up" data-aos-delay="200">
-              <div class="company-badge mb-4">
-                <i class="bi bi-gear-fill me-2"></i>
-                Bekerja untuk kesuksesan kamu
-              </div>
+    <!-- GRADIENT EFFECT -->
+    <div class="hero-gradient"></div>
 
-              <h1 class="mb-4">
-                Raih Impian <br>
-                Kembangkan Potensi <br>
-                <span class="accent-text">Bersama Kami</span>
-              </h1>
+    <!-- CONTENT -->
+    <div class="hero-overlay-content">
+        <div class="hero-box text-center">
 
-              <p class="mb-4 mb-md-5">
-                Kami hadir untuk membantu kamu belajar dengan cara yang mudah dan menyenangkan.
-                Materi lengkap, pembimbing berpengalaman, dan dukungan penuh untuk membuat kamu semakin percaya diri.
-              </p>
+            <h1 id="hero-title"></h1>
+            <p id="hero-desc"></p>
 
-              <div class="hero-buttons">
-                <a href="{{ route('student.dashboard') }}" class="btn btn-primary me-0 me-sm-2 mx-1">Mulai</a>
-                <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8" class="btn btn-link mt-2 mt-sm-0 glightbox">
-                  <i class="bi bi-play-circle me-1"></i>
-                  Lihat Video
-                </a>
-              </div>
+            <div class="hero-btns">
+                <a href="{{ route('courses') }}" class="btn-hero primary">Mulai Belajar</a>
+                <a href="#" class="btn-hero glass">Explore</a>
             </div>
-          </div>
 
-          <div class="col-lg-6">
-            <div class="hero-image" data-aos="zoom-out" data-aos-delay="300">
-              <img src="home-page/assets/img/illustration-1.webp" alt="Hero Image" class="img-fluid">
-            </div>
-          </div>
         </div>
-      </div>
+    </div>
 
-    </section><!-- /Hero Section -->
+    <!-- DOT NAV -->
+    <div class="hero-dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+    </div>
 
-    <!-- About Section -->
-    <section id="about" class="about section">
+</section>
 
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
+<style>
+    /* ================= HERO ================= */
+.hero-full {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+}
 
-        <div class="row gy-4 align-items-center justify-content-between">
+/* BACKGROUND */
+.hero-bg img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
 
-          <div class="col-xl-5" data-aos="fade-up" data-aos-delay="200">
-            <span class="about-meta">TENTANG KAMI</span>
-            <h2 class="about-title">Belajar Tanpa Batas untuk Masa Depan Lebih Baik</h2>
-            <p class="about-description">Kursus Ind hadir sebagai platform pembelajaran digital untuk membantu kamu menguasai keterampilan yang dibutuhkan di era digital. Dengan mentor berpengalaman dan materi berkualitas, kami berkomitmen mendukung setiap langkah belajarmu.</p>
+    transform: scale(1.2);
+    filter: brightness(0.9) contrast(1.1);
 
-            <div class="row feature-list-wrapper">
-              <div class="col-md-6">
-                <ul class="feature-list">
-                  <li><i class="bi bi-check-circle-fill"></i> Materi mudah dipahami</li>
-                  <li><i class="bi bi-check-circle-fill"></i> Mentor profesional</li>
-                  <li><i class="bi bi-check-circle-fill"></i> Sertifikat resmi</li>
-                </ul>
-              </div>
-              <div class="col-md-6">
-                <ul class="feature-list">
-                  <li><i class="bi bi-check-circle-fill"></i> Akses seumur hidup</li>
-                  <li><i class="bi bi-check-circle-fill"></i> Studi kasus nyata</li>
-                  <li><i class="bi bi-check-circle-fill"></i> Komunitas diskusi</li>
-                </ul>
-              </div>
-            </div>
+    transition: all 2s ease;
+}
 
-            <div class="info-wrapper">
-              <div class="row gy-4">
-                <div class="col-lg-5">
-                  <div class="profile d-flex align-items-center gap-3">
-                    <img src="home-page/assets/img/avatar-1.webp" alt="CEO Profile" class="profile-image">
-                    <div>
-                      <h4 class="profile-name">Mario Smith</h4>
-                      <p class="profile-position">CEO &amp; Founder</p>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-lg-7">
-                  <div class="contact-info d-flex align-items-center gap-2">
-                    <i class="bi bi-telephone-fill"></i>
-                    <div>
-                      <p class="contact-label">Hubungi kami kapan saja</p>
-                      <p class="contact-number">info@example.com</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+.hero-bg img.active {
+    opacity: 1;
+    transform: scale(1);
+}
 
-          <div class="col-xl-6" data-aos="fade-up" data-aos-delay="300">
-            <div class="image-wrapper">
-              <div class="images position-relative" data-aos="zoom-out" data-aos-delay="400">
-                <img src="home-page/assets/img/about-5.webp" alt="Business Meeting" class="img-fluid main-image rounded-4">
-                <img src="home-page/assets/img/about-2.webp" alt="Team Discussion" class="img-fluid small-image rounded-4">
-              </div>
-              <div class="experience-badge floating">
-                <h3>3+ <span>Tahun</span></h3>
-                <p>Pengalaman membantu ribuan peserta belajar</p>
-              </div>
-            </div>
-          </div>
-        </div>
+/* GRADIENT */
+.hero-gradient {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
 
-      </div>
+    background:
+        radial-gradient(circle at 70% 30%, rgba(13,110,253,0.35), transparent 60%),
+        linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.6));
+}
 
-    </section><!-- /About Section -->
+/* CONTENT */
+.hero-overlay-content {
+    position: relative;
+    z-index: 2;
+    height: 100vh;
 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* GLASS BOX */
+.hero-box {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.12);
+
+    padding: 60px;
+    border-radius: 25px;
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,0.4),
+        inset 0 0 20px rgba(255,255,255,0.1);
+
+    color: #fff;
+    max-width: 750px;
+
+    opacity: 0;
+    transform: translateY(60px);
+    transition: 0.8s ease;
+}
+
+.hero-box.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* TEXT */
+.hero-box h1 {
+    font-size: 58px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+}
+
+.hero-box h1 span {
+    color: #0d6efd;
+}
+
+.hero-box p {
+    font-size: 19px;
+    color: #e5e5e5;
+    margin-bottom: 30px;
+}
+
+/* BUTTON */
+.hero-btns {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.btn-hero {
+    padding: 14px 34px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+/* PRIMARY BUTTON */
+.btn-hero.primary {
+    background: linear-gradient(45deg, #0d6efd, #4f8cff);
+    color: #fff;
+    border: none;
+
+    box-shadow: 0 10px 30px rgba(13,110,253,0.5);
+}
+
+.btn-hero.primary:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 20px 45px rgba(13,110,253,0.7);
+}
+
+/* GLASS BUTTON */
+.btn-hero.glass {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+
+    border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(10px);
+
+    box-shadow: 
+        0 8px 25px rgba(0,0,0,0.2),
+        inset 0 0 10px rgba(255,255,255,0.3);
+}
+
+.btn-hero.glass:hover {
+    transform: translateY(-4px) scale(1.05);
+    background: rgba(255,255,255,0.25);
+
+    box-shadow: 
+        0 15px 35px rgba(0,0,0,0.3),
+        inset 0 0 15px rgba(255,255,255,0.4);
+}
+
+/* DOT NAV */
+.hero-dots {
+    position: absolute;
+    bottom: 30px;
+    width: 100%;
+    text-align: center;
+    z-index: 3;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    margin: 6px;
+    background: #fff;
+    opacity: 0.3;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.dot.active {
+    opacity: 1;
+    transform: scale(1.5);
+    box-shadow: 0 0 10px #fff;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .hero-box {
+        padding: 30px;
+    }
+
+    .hero-box h1 {
+        font-size: 36px;
+    }
+
+    .hero-box p {
+        font-size: 16px;
+    }
+}
+</style>
+
+<script>
+const images = document.querySelectorAll('.hero-bg img');
+const dots = document.querySelectorAll('.dot');
+
+const title = document.getElementById('hero-title');
+const desc = document.getElementById('hero-desc');
+const box = document.querySelector('.hero-box');
+
+let index = 0;
+
+const slides = [
+    {
+        title: "Bangun Masa Depanmu <br><span>Mulai Dari Sini</span>",
+        desc: "Platform pembelajaran modern untuk meningkatkan skill dan kariermu."
+    },
+    {
+        title: "Belajar Lebih Cepat <br><span>Dengan Teknologi</span>",
+        desc: "Materi interaktif dan sistem belajar pintar berbasis digital."
+    },
+    {
+        title: "Upgrade Skillmu <br><span>Tanpa Batas</span>",
+        desc: "Akses belajar kapan saja dengan mentor profesional."
+    }
+];
+
+function showSlide(i){
+    images.forEach(img => img.classList.remove('active'));
+    dots.forEach(dot => dot.classList.remove('active'));
+
+    images[i].classList.add('active');
+    dots[i].classList.add('active');
+
+    box.classList.remove('show');
+
+    setTimeout(()=>{
+        title.innerHTML = slides[i].title;
+        desc.innerHTML = slides[i].desc;
+        box.classList.add('show');
+    }, 300);
+}
+
+/* AUTO */
+setInterval(()=>{
+    index = (index + 1) % slides.length;
+    showSlide(index);
+}, 5000);
+
+/* CLICK */
+dots.forEach((dot,i)=>{
+    dot.addEventListener('click', ()=>{
+        index = i;
+        showSlide(index);
+    });
+});
+
+/* INIT */
+showSlide(index);
+</script>
     <!-- Features Section -->
     <!-- /Features Section -->
 

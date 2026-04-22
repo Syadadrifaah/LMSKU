@@ -46,7 +46,7 @@
                                     <div class="card-block text-center p-5">
                                         <i class="fa fa-book fa-    3x text-muted mb-3"></i>
                                             <div class="card border-0 shadow-lg rounded-4 overflow-hidden"
-     style="background: linear-gradient(90deg, #4e57a0, hsl(231, 87%, 70%));">
+     style="background: linear-gradient(90deg, #2b3c85, hsl(231, 87%, 70%));">
         <div class="card-body p-4 d-flex justify-content-between align-items-center">
 
             <div>

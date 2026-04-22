@@ -249,6 +249,108 @@
     .faq-premium { padding: 80px 0; }
     .cta-faq-premium { padding: 60px 40px; margin: 40px 0; }
 }
+
+/* SECTION */
+.cta-faq-premium{
+    background: linear-gradient(135deg, #1c2638, #2c3a55);
+    color: #fff;
+    border-radius: 20px;
+    position: relative;
+}
+
+/* TITLE */
+.cta-title{
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+/* SUBTITLE */
+.cta-subtitle{
+    font-size: 1.2rem;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto 30px;
+}
+
+/* BUTTONS */
+.cta-buttons{
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-primary-cta{
+    background: #fff;
+    color: #1c2638;
+    padding: 12px 28px;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-primary-cta:hover{
+    background: #e2e8f0;
+}
+
+/* BADGES */
+.cta-badges{
+    margin-top: 40px;
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0.85;
+}
+
+.badge-item{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+}
+
+/* BLOB */
+.blob{
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.4;
+    z-index: 0;
+}
+
+/* BLOB 1 */
+.blob-cta-1{
+    top: -20%;
+    left: -10%;
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(45deg, #4f46e5, #06b6d4);
+}
+
+/* BLOB 2 */
+.blob-cta-2{
+    bottom: -15%;
+    right: -5%;
+    width: 250px;
+    height: 250px;
+    background: linear-gradient(45deg, #7c3aed, #f59e0b);
+}
+
+/* CONTENT ABOVE BLOB */
+.cta-faq-premium .container{
+    position: relative;
+    z-index: 2;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .cta-title{
+        font-size: 2rem;
+    }
+}
+
 </style>
 
 <!-- PREMIUM FAQ SECTION -->
@@ -385,57 +487,40 @@
     </div>
 </section>
 
-<!-- 🔥 PREMIUM CTA SECTION -->
 <section class="cta-faq-premium position-relative overflow-hidden" data-aos="zoom-in" data-aos-delay="100">
-    <!-- Background Blob Decorations -->
-    <div class="blob blob-cta-1 position-absolute" style="top: -20%; left: -10%; width: 300px; height: 300px; background: linear-gradient(45deg, rgba(79,70,229,0.1), rgba(6,182,212,0.1));"></div>
-    <div class="blob blob-cta-2 position-absolute" style="bottom: -15%; right: -5%; width: 250px; height: 250px; background: linear-gradient(45deg, rgba(124,58,237,0.1), rgba(245,158,11,0.1)); animation-delay: -2s;"></div>
 
-    <div class="container position-relative z-3 py-5 py-lg-0">
+    {{-- Background Blob --}}
+    <div class="blob blob-cta-1"></div>
+    <div class="blob blob-cta-2"></div>
+
+    <div class="container position-relative z-2 py-5">
         <div class="row justify-content-center text-center">
             <div class="col-xl-8 col-lg-10">
-                <!-- Main Title -->
-                <h2 class="cta-faq-title display-4 fw-bold mb-4 lh-1-2" 
-                    style="background: linear-gradient(135deg, #ffffff 0%, rgba(255,255,255,0.9) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+
+                <h2 class="cta-title">
                     Masih Ada Pertanyaan?
                 </h2>
-                
-                <!-- Subtitle -->
-                <p class="lead mb-5 px-3 px-md-0 opacity-95" style="font-size: 1.3rem; line-height: 1.6; color: rgba(255,255,255,0.95);">
-                    Tim support profesional siap membantu <strong>24/7</strong>. 
+
+                <p class="cta-subtitle">
+                    Tim support profesional siap <strong>membantu</strong>.
                     Mulai perjalanan belajarmu sekarang juga dengan platform terbaik!
                 </p>
-                
-                <!-- CTA Buttons -->
-                <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center align-items-center">
-                    <a href="{{ route('contact') }}" class="btn cta-faq-btn btn-lg px-5 py-3">
+
+                <div class="cta-buttons">
+                    <a href="{{ route('contact') }}" class="btn btn-primary-cta">
                         <i class="bi bi-chat-dots-fill me-2"></i>
                         Chat Support
                     </a>
-                    <a href="{{ route('faqs') }}" class="btn btn-outline-light btn-lg px-5 py-3">
-                        <i class="bi bi-question-circle-fill me-2"></i>
-                        Lihat FAQ Lengkap
+
+                   <a href="{{ route('contact') }}" class="btn btn-primary-cta">
+                        <i class="bi bi-chat-dots-fill me-2"></i>
+                        Chat Lihat FAQ
                     </a>
-                </div>
-                
-                <!-- Trust Badge -->
-                <div class="mt-5 pt-4 d-flex flex-column flex-sm-row align-items-center justify-content-center gap-4 text-white-50 small">
-                    <div class="d-flex align-items-center gap-2">
-                        <div class="bg-white bg-opacity-20 rounded-circle p-2">
-                            <i class="bi bi-shield-check fs-5"></i>
-                        </div>
-                        <span>Respon <strong>kurang dari 1 jam</strong></span>
-                    </div>
-                    <div class="d-flex align-items-center gap-2">
-                        <div class="bg-white bg-opacity-20 rounded-circle p-2">
-                            <i class="bi bi-headset fs-5"></i>
-                        </div>
-                        <span><strong>Live Chat 24/7</strong></span>
-                    </div>
                 </div>
             </div>
         </div>
     </div>
+
 </section>
 
 <!-- Additional CSS untuk CTA Section (tambahkan di <style> atau file CSS) -->

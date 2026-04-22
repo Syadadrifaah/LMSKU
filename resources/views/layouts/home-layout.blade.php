@@ -383,9 +383,7 @@
                 All Rights Reserved.
             </p>
 
-            <span>
-                Crafted with ❤️ Premium LMS Experience
-            </span>
+            
         </div>
 
     </div>
